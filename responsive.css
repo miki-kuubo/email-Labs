@@ -34,6 +34,8 @@
 .custom-preview-row code{font-size:9px;color:#60764a;min-width:105px}
 .custom-preview-row .inspector-input,.custom-preview-add .inspector-input{min-width:0;flex:1}
 .custom-preview-add{display:flex;align-items:center;gap:6px;margin-top:7px}
+.preview-token-fields{display:grid;gap:3px}
+.preview-token-field code{display:block;color:#657b4c;font-size:10px;margin-bottom:5px}
 @media(max-width:850px){
   .panel-toggle{display:inline-flex!important;padding:7px 8px!important;font-size:9px!important}
   .editor-layout{position:relative}
