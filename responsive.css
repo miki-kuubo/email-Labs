@@ -10,6 +10,30 @@
 .email-canvas.drag-active::after{content:"Drop image to add it to your email";position:absolute;inset:0;display:grid;place-items:center;background:rgba(249,251,244,.9);color:#556d3b;font-size:14px;font-weight:700;pointer-events:none}
 #assets-view.drag-active .asset-intro{outline:2px dashed #91b354;outline-offset:4px;background:#eaf1dd}
 .asset-intro{flex-wrap:wrap}
+.personalization-button.enabled{background:#edf4e0;border-color:#cdddb6;color:#536d3a}
+.token-tools{padding-top:2px}
+.token-insert-row{display:flex;gap:6px;align-items:center}
+.token-insert-row .inspector-select{min-width:0;flex:1}
+.token-hint{margin:6px 0 0;font-size:8px;line-height:1.5;color:#8b968f}
+.personalization-toggle{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fafbf8;cursor:pointer}
+.personalization-toggle input{margin:2px 0 0;accent-color:#83a84e}
+.personalization-toggle b,.personalization-toggle small{display:block}
+.personalization-toggle b{font-size:10px}
+.personalization-toggle small{margin-top:4px;font-size:9px;line-height:1.5;color:#89948d}
+.personalization-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px}
+.personalization-fields .field-label{font-size:9px}
+.personalization-fields .inspector-input{display:block;margin-top:5px}
+.personalization-example{margin-top:14px;padding:12px;background:#f2f5e9;border-radius:8px}
+.personalization-example b,.personalization-example span,.personalization-example small{display:block}
+.personalization-example b{font-size:9px;color:#7a8a67}
+.personalization-example span{font:700 16px Manrope;margin:6px 0}
+.personalization-example small{font-size:8px;color:#879188}
+.custom-preview-heading{font:700 11px Manrope;margin:17px 0 4px}
+.custom-preview-hint{font-size:9px;line-height:1.5;color:#879188;margin:0 0 8px}
+.custom-preview-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.custom-preview-row code{font-size:9px;color:#60764a;min-width:105px}
+.custom-preview-row .inspector-input,.custom-preview-add .inspector-input{min-width:0;flex:1}
+.custom-preview-add{display:flex;align-items:center;gap:6px;margin-top:7px}
 @media(max-width:850px){
   .panel-toggle{display:inline-flex!important;padding:7px 8px!important;font-size:9px!important}
   .editor-layout{position:relative}
