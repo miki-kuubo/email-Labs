@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="A cheerful, browser-based email studio for building and exporting marketing emails.">
+  <title>Mailable — your little email studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Mailable home"><span class="brand-mark">m<span>✳</span></span><span class="brand-name">mailable<span class="brand-dot">.</span></span></a>
+      <div class="workspace-switch"><span class="workspace-avatar">S</span><span><b>Studio Space</b><small>Free workspace</small></span><span class="chevron">⌄</span></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-view="campaigns"><span class="nav-icon">✉</span>My emails <span class="nav-count">3</span></button>
+        <button class="nav-item" data-view="assets"><span class="nav-icon">▧</span>Image studio</button>
+      </nav>
+      <p class="nav-caption templates-caption">GET INSPIRED</p>
+      <button class="nav-item" id="browse-templates"><span class="nav-icon">✳</span>Templates</button>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-sparkle">✳</span><b>A little help?</b><p>Make emails that feel like you.</p><button id="help-link">Explore the guide <span>↗</span></button></div>
+        <button class="profile-button"><span class="profile-avatar">M</span><span><b>Miki's studio</b><small>Personal workspace</small></span><span class="chevron">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><b id="page-crumb">Home</b></div>
+        <div class="topbar-actions"><span class="saved-status"><i></i> All changes saved</span><button class="icon-button" id="notifications" aria-label="Notifications">♧<span class="notification-dot"></span></button><button class="top-avatar" aria-label="Your profile">M</button></div>
+      </header>
+
+      <section class="view active" id="home-view">
+        <div class="welcome-row">
+          <div><p class="eyebrow"><span>✳</span> YOUR CREATIVE CORNER</p><h1>Make something<br><span>worth opening.</span></h1><p class="welcome-copy">Beautiful emails, made by you. No code, no fuss, just a little magic.</p><button class="primary-button" id="create-email"><span>＋</span> Create an email <span class="button-arrow">↗</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="hero-sun"></div><div class="hero-envelope"><span>✳</span><i></i></div><div class="hero-star star-one">✦</div><div class="hero-star star-two">✳</div><div class="hero-pill">made with a little love</div></div>
+        </div>
+        <div class="quick-stats"><div><span class="stat-icon mint">✉</span><span><b id="email-count">0</b><small>emails made</small></span></div><div><span class="stat-icon lilac">▧</span><span><b id="asset-count">0</b><small>images created</small></span></div><div class="stats-note"><span>✳</span> Your next great email is just a few clicks away.</div></div>
+        <div class="section-heading"><div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Pick your first draft</h2></div><button class="text-button" id="see-all-templates">See all templates <span>→</span></button></div>
+        <div class="template-grid" id="template-grid"></div>
+        <div class="home-bottom"><div><span class="bottom-spark">✳</span><div><b>Already have a design in mind?</b><p>Start with a blank canvas and make it your own.</p></div></div><button class="outline-button" id="blank-email">Start from scratch <span>→</span></button></div>
+      </section>
+
+      <section class="view" id="campaigns-view">
+        <div class="page-title-row"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>My emails</h1><p class="welcome-copy">Your drafts are saved in this browser.</p></div><button class="primary-button" id="campaign-create">＋ Create an email</button></div>
+        <div class="campaign-list" id="campaign-list"></div>
+      </section>
+
+      <section class="view" id="assets-view">
+        <div class="page-title-row"><div><p class="eyebrow">YOUR CREATIVE CORNER</p><h1>Image studio</h1><p class="welcome-copy">Create a colorful illustration or bring your own image.</p></div><button class="primary-button" id="open-image-studio">✳ Create an image</button></div>
+        <div class="asset-intro"><span class="asset-intro-icon">▧</span><div><b>Made right here in your browser</b><p>Build an original SVG, or drop image files here. Drag an image onto an email image block to add it.</p></div><button class="outline-button" id="upload-assets">↑ Upload images</button></div>
+        <div class="asset-grid" id="asset-grid"></div>
+        <div class="empty-assets" id="empty-assets"><span>✦</span><h3>Your image shelf is ready</h3><p>Create a little illustration or upload a favorite image to see it here.</p><button class="outline-button" id="empty-create-image">Create your first image →</button></div>
+      </section>
+
+      <section class="view editor-view" id="editor-view">
+        <div class="editor-toolbar"><button class="back-button" id="back-home">← <span>Back</span></button><div class="editor-doc"><span class="doc-icon">✉</span><input id="email-name" value="A little something special" aria-label="Email name"><span class="save-check">✓</span></div><div class="editor-controls"><button class="outline-button panel-toggle" id="toggle-blocks">Blocks</button><button class="outline-button panel-toggle" id="toggle-inspector">Edit</button><label class="language-control"><span>🌐</span><select id="language-select" aria-label="Email language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="ja">日本語</option></select></label><div class="preview-switch" role="group" aria-label="Preview device"><button class="device-button active" data-device="desktop" aria-label="Desktop preview">▱</button><button class="device-button" data-device="mobile" aria-label="Mobile preview">▯</button></div><button class="outline-button test-button" id="preview-email">Preview <span>↗</span></button><button class="primary-button export-button" id="export-email">Export HTML <span>↓</span></button></div></div>
+        <div class="editor-layout">
+          <aside class="editor-left" id="editor-left"><div class="panel-heading"><div><p class="eyebrow">BUILD YOUR EMAIL</p><h2>Content blocks</h2></div><button class="panel-close" aria-label="Close block panel">×</button></div><p class="panel-hint">Add a block, then select it to make it yours.</p><div class="block-list">
+              <button class="block-option" data-add-block="heading"><span class="block-icon heading-block">T</span><span><b>Heading</b><small>A big hello</small></span><span class="block-plus">＋</span></button>
+              <button class="block-option" data-add-block="text"><span class="block-icon text-block">≡</span><span><b>Text</b><small>Tell your story</small></span><span class="block-plus">＋</span></button>
+              <button class="block-option" data-add-block="image"><span class="block-icon image-block">▧</span><span><b>Image</b><small>Add a little color</small></span><span class="block-plus">＋</span></button>
+              <button class="block-option" data-add-block="button"><span class="block-icon button-block">↗</span><span><b>Button</b><small>Make it clickable</small></span><span class="block-plus">＋</span></button>
+              <button class="block-option" data-add-block="divider"><span class="block-icon divider-block">—</span><span><b>Divider</b><small>Give things a breather</small></span><span class="block-plus">＋</span></button>
+            </div><div class="editor-tip"><span>✳</span><p><b>A tiny tip</b><br>Short, clear emails are a joy to read on any screen.</p></div></aside>
+          <section class="canvas-area"><div class="canvas-topline"><span>EMAIL PREVIEW</span><span class="canvas-width" id="canvas-width">600 px</span></div><div class="email-canvas-wrap"><div class="email-canvas" id="email-canvas"></div></div><p class="canvas-footnote"><span>✳</span> Select a block in your email to edit it</p></section>
+          <aside class="editor-right" id="inspector-column"><div id="inspector-panel"></div><div class="export-note"><span>♧</span><p><b>Salesforce ready</b><br>Export table-based HTML, then upload images to Content Builder and add their hosted URLs.</p></div></aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></section></div>
+  <input type="file" id="image-upload" accept="image/*" multiple hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
